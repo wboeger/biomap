@@ -1,0 +1,73 @@
+.biomap{
+  --bg:#0f1720; --panel:#16212e; --panel-2:#1d2b3a; --line:#2a3a4d;
+  --txt:#e7eef5; --muted:#9fb2c4; --accent:#34d399; --accent-2:#10b981; --sea:#0c141d;
+  display:grid;grid-template-columns:300px 1fr 330px;gap:14px;
+  max-width:1320px;margin:0 auto;padding:18px;color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.biomap.loading{display:block;color:var(--muted)}
+.biomap *{box-sizing:border-box}
+.biomap h1{font-size:20px;margin:0 0 2px}
+.biomap .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.biomap .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.biomap .search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);font-size:14px;margin-bottom:12px}
+.biomap .search::placeholder{color:var(--muted)}
+.biomap .results{margin:8px 0 4px;display:flex;flex-direction:column;gap:2px;max-height:210px;overflow:auto}
+.biomap .results .rinfo{font-size:11px;color:var(--muted);margin:2px 0}
+.biomap .res{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:7px;cursor:pointer;font-size:12px}
+.biomap .res:hover{background:var(--panel-2)}
+.biomap .res .dots{display:flex;gap:3px;margin-left:auto}
+.biomap .res .d{width:8px;height:8px;border-radius:2px}
+.biomap .maptop{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.biomap .scale{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.biomap .scale button{background:var(--panel-2);color:var(--muted);border:0;padding:5px 10px;font-size:11px;cursor:pointer}
+.biomap .scale button.on{background:var(--accent-2);color:#04130d;font-weight:600}
+.biomap path.state.hl{stroke:#fde047;stroke-width:1.6}
+.biomap .btnrow{display:flex;gap:8px;margin-bottom:12px}
+.biomap .btn{flex:1;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);font-size:12px;cursor:pointer}
+.biomap .btn:hover{border-color:var(--accent)}
+.biomap .reglabel{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2px 0 7px}
+.biomap .regions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.biomap .chip{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);font-size:12px;cursor:pointer;user-select:none;transition:.15s}
+.biomap .chip:hover{border-color:var(--accent)}
+.biomap .chip.on{background:var(--accent-2);border-color:var(--accent-2);color:#04130d;font-weight:600}
+.biomap .kingdom{margin-bottom:14px}
+.biomap .kingdom-head{display:flex;align-items:center;gap:8px;font-weight:600;padding:6px 0;user-select:none}
+.biomap .kingdom-head span{cursor:pointer}
+.biomap .kingdom-head .chev{margin-left:auto;color:var(--muted);font-size:12px;transition:.2s}
+.biomap .kbody.hide{display:none}
+.biomap .knote{font-size:11px;color:var(--muted);margin:0 0 6px 26px}
+.biomap .knote.nat{color:#fbbf24aa}
+.biomap .groups{display:flex;flex-direction:column;gap:4px;padding-left:4px}
+.biomap .grp{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.biomap .grp:hover{background:var(--panel-2)}
+.biomap .grp input{accent-color:var(--accent);width:16px;height:16px}
+.biomap .grp .dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.biomap .grp .nm{flex:1}
+.biomap .grp .ct{margin-left:auto;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.biomap .mapwrap{position:relative}
+.biomap svg.map{width:100%;height:auto;display:block;background:radial-gradient(circle at 60% 30%,#13202c,var(--sea));border-radius:14px}
+.biomap path.state{stroke:#0b1219;stroke-width:.6;cursor:pointer;transition:fill .25s,opacity .15s}
+.biomap path.state:hover{stroke:#fff;stroke-width:1.2}
+.biomap path.state.dim{opacity:.22}
+.biomap path.state.sel{stroke:var(--accent);stroke-width:2}
+.biomap .tip{position:absolute;pointer-events:none;background:#0a1119ee;border:1px solid var(--line);padding:7px 10px;border-radius:8px;font-size:12px;transform:translate(-50%,-115%);white-space:nowrap;z-index:5}
+.biomap .tip b{color:var(--accent)}
+.biomap .legend{display:flex;align-items:center;gap:2px;margin-top:10px;font-size:11px;color:var(--muted)}
+.biomap .legend .sw{height:12px;flex:1;border-radius:3px}
+.biomap .detail h2{margin:0 0 2px;font-size:17px}
+.biomap .detail h2 small{color:var(--muted);font-weight:400}
+.biomap .detail .region{color:var(--muted);font-size:12px;margin-bottom:12px}
+.biomap .total{font-size:30px;font-weight:700;color:var(--accent)}
+.biomap .total small{font-size:12px;color:var(--muted);font-weight:400}
+.biomap .bars{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.biomap .bar{font-size:12px}
+.biomap .bar .lab{display:flex;justify-content:space-between;margin-bottom:3px}
+.biomap .bar .track{height:8px;background:var(--panel-2);border-radius:6px;overflow:hidden}
+.biomap .bar .fill{height:100%;border-radius:6px}
+.biomap .grphead{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px}
+.biomap .sec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.biomap .sec h3{margin:0 0 2px;font-size:14px}
+.biomap .sec .tag{display:inline-block;font-size:10px;color:#fbbf24;border:1px solid #fbbf2455;border-radius:6px;padding:1px 6px;margin-bottom:8px}
+.biomap .empty{color:var(--muted);font-size:13px;line-height:1.55}
+@media(max-width:980px){.biomap{grid-template-columns:1fr}}
